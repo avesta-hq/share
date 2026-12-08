@@ -1643,28 +1643,22 @@ a:hover {
       .story-for { font-size: 0.75rem; color: var(--text); }
       .story-id { display: block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em;
                   text-transform: uppercase; color: var(--text-muted); margin-top: 5px; }
-      .story.risk-medium { box-shadow: inset 5px 0 0 var(--caution); }
       .persona-pill { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
                       text-transform: uppercase; padding: 1px 6px; margin-right: 6px; border-radius: 3px;
                       vertical-align: 1px; }
       .story.ramesh { background: var(--cloud-glow); border-color: var(--cloud-blue); }
-      .story.risk-high.ramesh { box-shadow: inset 5px 0 0 var(--cloud-blue); }
       .pill-ramesh { background: var(--cloud-blue); color: var(--ink); }
       .swatch.ramesh { background: var(--cloud-blue); }
       .story.koffi { background: var(--carnation-glow); border-color: var(--carnation); }
-      .story.risk-high.koffi { box-shadow: inset 5px 0 0 var(--carnation); }
       .pill-koffi { background: var(--carnation); color: var(--ink); }
       .swatch.koffi { background: var(--carnation); }
       .story.meera { background: var(--coral-glow); border-color: var(--coral); }
-      .story.risk-high.meera { box-shadow: inset 5px 0 0 var(--coral); }
       .pill-meera { background: var(--coral); color: var(--on-ink); }
       .swatch.meera { background: var(--coral); }
       .story.kiran { background: var(--teal-glow); border-color: var(--deep-teal); }
-      .story.risk-high.kiran { box-shadow: inset 5px 0 0 var(--deep-teal); }
       .pill-kiran { background: var(--deep-teal); color: var(--on-ink); }
       .swatch.kiran { background: var(--deep-teal); }
       .story.parakh { background: var(--mineral-glow); border-color: var(--mineral-green); }
-      .story.risk-high.parakh { box-shadow: inset 5px 0 0 var(--mineral-green); }
       .pill-parakh { background: var(--mineral-green); color: var(--on-ink); }
       .swatch.parakh { background: var(--mineral-green); }
 
@@ -1707,7 +1701,7 @@ a:hover {
           <p><strong>Best read on a laptop or desktop.</strong> The map is wide, with eight stages side by side, and is hard to follow on a phone screen.</p>
           <p><strong>Left to right</strong> is the journey through time: the 8 stages, from reaching the KYC step to judging the results.</p>
           <p><strong>The top row</strong> is the goal at each stage, the reason that stage exists. <strong>The second row</strong> is the backbone, the key activity at each stage.</p>
-          <p><strong>Cards below</strong> are stories, grouped by phase. The first row is the proof of concept. Card colour shows the persona who performs the action. Each card carries a capability and then the benefit. A card with an amber bar depends on a third-party service or on reading a document. A card with a bar in the persona&rsquo;s own colour touches trust: what a user is told, or who decides.</p>
+          <p><strong>Cards below</strong> are stories, grouped by phase. The first row is the proof of concept. Card colour shows the persona who performs the action. Each card carries a capability and then the benefit.</p>
           <p>The pre-verification step is a persona in its own right, with a name, goals and bounds, so the map is plain about what is automated and where a person decides.</p>
 
           <div class="legend-row">
@@ -1791,12 +1785,12 @@ a:hover {
             <div class="story ramesh">
               <div class="story-cap">See the documents the POC checks for a Seller/Exporter in India: IEC Certificate and GST Certificate</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so he picks the right document the first time</div>
-              <span class="story-id">s-reach-kyc-01 &middot; risk: low</span>
+              <span class="story-id">s-reach-kyc-01</span>
             </div>
             <div class="story koffi">
               <div class="story-cap">Select a document type the POC does not check, such as a Benin Tax ID</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so the fallback for unsupported documents can be seen working</div>
-              <span class="story-id">s-reach-kyc-02 &middot; risk: low</span>
+              <span class="story-id">s-reach-kyc-02</span>
             </div>
           </div>
           <!-- POC / upload -->
@@ -1804,104 +1798,104 @@ a:hover {
             <div class="story ramesh">
               <div class="story-cap">Select IEC Certificate or GST Certificate and upload it as a PDF or image on the POC upload page</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the step looks like the upload he already knows</div>
-              <span class="story-id">s-upload-01 &middot; risk: low</span>
+              <span class="story-id">s-upload-01</span>
             </div>
-            <div class="story koffi risk-high">
+            <div class="story koffi">
               <div class="story-cap">Upload an unsupported document and have it accepted as it would be today</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so nothing is refused because a check does not exist for it</div>
-              <span class="story-id">s-upload-02 &middot; risk: high</span>
+              <span class="story-id">s-upload-02</span>
             </div>
             <div class="story parakh">
               <div class="story-cap">Accept the file once, keep it, and start the checks</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a slow or failed check never loses a document</div>
-              <span class="story-id">s-upload-03 &middot; risk: low</span>
+              <span class="story-id">s-upload-03</span>
             </div>
           </div>
           <!-- POC / read -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Confirm the file is the document type the user selected, for IEC and GST Certificates</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a wrong document is caught in seconds</div>
-              <span class="story-id">s-read-01 &middot; risk: medium</span>
+              <span class="story-id">s-read-01</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Judge whether the document is clear and readable: in focus, not cropped, text legible</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so an unclear image never reaches the review screen</div>
-              <span class="story-id">s-read-02 &middot; risk: medium</span>
+              <span class="story-id">s-read-02</span>
             </div>
-            <div class="story parakh risk-high">
+            <div class="story parakh">
               <div class="story-cap">Return &ldquo;could not check&rdquo; when it is not confident, and never guess</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a doubtful case goes to a person</div>
-              <span class="story-id">s-read-03 &middot; risk: high</span>
+              <span class="story-id">s-read-03</span>
             </div>
-            <div class="story parakh risk-high">
+            <div class="story parakh">
               <div class="story-cap">Skip the checks when the country or document type is not supported, and forward the document as today</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so unsupported cases follow the existing process without interruption</div>
-              <span class="story-id">s-read-04 &middot; risk: high</span>
+              <span class="story-id">s-read-04</span>
             </div>
           </div>
           <!-- POC / check-details -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Read the required details from an IEC Certificate and name any that are missing or cut off</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the user is told exactly what is not visible</div>
-              <span class="story-id">s-check-details-01 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-01</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Read the required details from a GST Certificate and name any that are missing or cut off</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the same holds for the second India document</div>
-              <span class="story-id">s-check-details-02 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-02</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Check that every page is present where a document runs to more than one</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so an incomplete document is caught at upload</div>
-              <span class="story-id">s-check-details-03 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-03</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Read the validity date where the document carries one, and fail a document whose validity has expired</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so an expired document is never queued for review</div>
-              <span class="story-id">s-check-details-04 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-04</span>
             </div>
           </div>
           <!-- POC / registry -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Check the GSTIN on a GST Certificate with a verification service and record whether the registration is active</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the reviewer sees whether the registration is active</div>
-              <span class="story-id">s-registry-01 &middot; risk: medium</span>
+              <span class="story-id">s-registry-01</span>
             </div>
-            <div class="story parakh risk-high">
+            <div class="story parakh">
               <div class="story-cap">Carry on to manual review when the service is down, slow or returns an error</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so KYC never depends on a third party being available</div>
-              <span class="story-id">s-registry-02 &middot; risk: high</span>
+              <span class="story-id">s-registry-02</span>
             </div>
           </div>
           <!-- POC / tell-user -->
           <div class="release-cell">
-            <div class="story ramesh risk-high">
+            <div class="story ramesh">
               <div class="story-cap">See on the same screen why the document did not pass, in plain words</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so he knows what to fix without writing to support</div>
-              <span class="story-id">s-tell-user-01 &middot; risk: high</span>
+              <span class="story-id">s-tell-user-01</span>
             </div>
             <div class="story ramesh">
               <div class="story-cap">Upload a corrected document straight from that message</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the second attempt takes a minute</div>
-              <span class="story-id">s-tell-user-02 &middot; risk: low</span>
+              <span class="story-id">s-tell-user-02</span>
             </div>
             <div class="story ramesh">
               <div class="story-cap">See that the document passed the pre-check and is now waiting for final review</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so he knows approval is still to come, and from whom</div>
-              <span class="story-id">s-tell-user-03 &middot; risk: low</span>
+              <span class="story-id">s-tell-user-03</span>
             </div>
             <div class="story koffi">
               <div class="story-cap">See &ldquo;under review&rdquo; when his document was not pre-checked</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so a skipped check is never shown to him as a failure</div>
-              <span class="story-id">s-tell-user-04 &middot; risk: low</span>
+              <span class="story-id">s-tell-user-04</span>
             </div>
-            <div class="story ramesh risk-high">
+            <div class="story ramesh">
               <div class="story-cap">Ask for manual review anyway when he believes the check is wrong (to confirm in the acceptance scenarios)</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so an automated check can never be the last word on a genuine document</div>
-              <span class="story-id">s-tell-user-05 &middot; risk: high</span>
+              <span class="story-id">s-tell-user-05</span>
             </div>
           </div>
           <!-- POC / admin-review -->
@@ -1909,45 +1903,45 @@ a:hover {
             <div class="story meera">
               <div class="story-cap">See each submission on the POC review screen with its pre-check result: passed, or not checked and why</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so she knows what has already been looked at before she opens the file</div>
-              <span class="story-id">s-admin-review-01 &middot; risk: low</span>
+              <span class="story-id">s-admin-review-01</span>
             </div>
             <div class="story meera">
               <div class="story-cap">See the details read from the document beside the file</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so her review starts from what was found</div>
-              <span class="story-id">s-admin-review-02 &middot; risk: low</span>
+              <span class="story-id">s-admin-review-02</span>
             </div>
-            <div class="story meera risk-high">
+            <div class="story meera">
               <div class="story-cap">Approve or reject every document herself</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so the final decision remains solely with the admin team</div>
-              <span class="story-id">s-admin-review-03 &middot; risk: high</span>
+              <span class="story-id">s-admin-review-03</span>
             </div>
             <div class="story meera">
               <div class="story-cap">Receive only documents that passed or could not be checked</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so her queue holds documents that are ready for a decision</div>
-              <span class="story-id">s-admin-review-04 &middot; risk: low</span>
+              <span class="story-id">s-admin-review-04</span>
             </div>
           </div>
           <!-- POC / extend -->
           <div class="release-cell">
-            <div class="story kiran risk-medium">
+            <div class="story kiran">
               <div class="story-cap">Turn pre-verification on or off for a country and document type</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so a check that misbehaves can be switched off the same day</div>
-              <span class="story-id">s-extend-01 &middot; risk: medium</span>
+              <span class="story-id">s-extend-01</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">See every check that ran, its result and how long it took</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so there is a record to read when a result is disputed</div>
-              <span class="story-id">s-extend-02 &middot; risk: low</span>
+              <span class="story-id">s-extend-02</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">See how the checks scored against the sample documents: how many rejected documents were caught, and how many approved ones were wrongly failed</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the results are measured on AgriGuru&rsquo;s own documents</div>
-              <span class="story-id">s-extend-03 &middot; risk: low</span>
+              <span class="story-id">s-extend-03</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">See what one verification cost, for reading the document and for the registry lookup</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the cost per document is known before any commitment</div>
-              <span class="story-id">s-extend-04 &middot; risk: low</span>
+              <span class="story-id">s-extend-04</span>
             </div>
           </div>
 
@@ -1958,30 +1952,30 @@ a:hover {
             <div class="story ramesh">
               <div class="story-cap">See the documents accepted for his user type and business country in the AgriGuru KYC step</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the real KYC step tells him what to submit</div>
-              <span class="story-id">s-reach-kyc-03 &middot; risk: low</span>
+              <span class="story-id">s-reach-kyc-03</span>
             </div>
           </div>
           <!-- Phase 2 / upload -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Receive each KYC upload from the AgriGuru API and return the result</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so every upload on the AgriGuru platform is pre-checked</div>
-              <span class="story-id">s-upload-04 &middot; risk: medium</span>
+              <span class="story-id">s-upload-04</span>
             </div>
             <div class="story ramesh">
               <div class="story-cap">Upload from the AgriGuru website with the pre-check running behind it</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the POC experience reaches real users</div>
-              <span class="story-id">s-upload-05 &middot; risk: low</span>
+              <span class="story-id">s-upload-05</span>
             </div>
             <div class="story ramesh">
               <div class="story-cap">Upload the same documents from the mobile app</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so web and mobile behave the same way, through the same API</div>
-              <span class="story-id">s-upload-06 &middot; risk: low</span>
+              <span class="story-id">s-upload-06</span>
             </div>
-            <div class="story koffi risk-high">
+            <div class="story koffi">
               <div class="story-cap">Upload any other document type exactly as he does today</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so nothing changes for countries and documents that are not yet covered</div>
-              <span class="story-id">s-upload-07 &middot; risk: high</span>
+              <span class="story-id">s-upload-07</span>
             </div>
           </div>
           <!-- Phase 2 / read -->
@@ -1990,28 +1984,28 @@ a:hover {
           <div class="release-cell"></div>
           <!-- Phase 2 / registry -->
           <div class="release-cell">
-            <div class="story parakh risk-high">
+            <div class="story parakh">
               <div class="story-cap">Step aside when the service cannot be reached from the AgriGuru platform</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the upload goes to the admin panel as it does today</div>
-              <span class="story-id">s-registry-03 &middot; risk: high</span>
+              <span class="story-id">s-registry-03</span>
             </div>
           </div>
           <!-- Phase 2 / tell-user -->
           <div class="release-cell">
-            <div class="story ramesh risk-high">
+            <div class="story ramesh">
               <div class="story-cap">See the reason and the option to upload again on the AgriGuru website</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the message appears where he uploaded</div>
-              <span class="story-id">s-tell-user-06 &middot; risk: high</span>
+              <span class="story-id">s-tell-user-06</span>
             </div>
             <div class="story ramesh">
               <div class="story-cap">See the same result and messages in the mobile app</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so no user is sent to the website to find out what happened</div>
-              <span class="story-id">s-tell-user-07 &middot; risk: low</span>
+              <span class="story-id">s-tell-user-07</span>
             </div>
             <div class="story koffi">
               <div class="story-cap">See &ldquo;under review&rdquo; as today when his document was not pre-checked</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so his experience is unchanged</div>
-              <span class="story-id">s-tell-user-08 &middot; risk: low</span>
+              <span class="story-id">s-tell-user-08</span>
             </div>
           </div>
           <!-- Phase 2 / admin-review -->
@@ -2019,25 +2013,25 @@ a:hover {
             <div class="story meera">
               <div class="story-cap">See the pre-check result and the details read from the document in the AgriGuru admin panel</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so she works in the panel she already uses</div>
-              <span class="story-id">s-admin-review-05 &middot; risk: low</span>
+              <span class="story-id">s-admin-review-05</span>
             </div>
-            <div class="story meera risk-high">
+            <div class="story meera">
               <div class="story-cap">Approve or reject in the admin panel as today, with only approved users reaching Inquiry and Offer</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so the final decision remains solely with the admin team</div>
-              <span class="story-id">s-admin-review-06 &middot; risk: high</span>
+              <span class="story-id">s-admin-review-06</span>
             </div>
           </div>
           <!-- Phase 2 / extend -->
           <div class="release-cell">
-            <div class="story kiran risk-medium">
+            <div class="story kiran">
               <div class="story-cap">Turn pre-verification on or off from the admin panel without a release</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so control sits with the AgriGuru team</div>
-              <span class="story-id">s-extend-05 &middot; risk: medium</span>
+              <span class="story-id">s-extend-05</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">Compare rejections, repeat uploads and time to approval with the three months before</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the expected outcome is measured</div>
-              <span class="story-id">s-extend-06 &middot; risk: low</span>
+              <span class="story-id">s-extend-06</span>
             </div>
           </div>
 
@@ -2048,86 +2042,86 @@ a:hover {
             <div class="story ramesh">
               <div class="story-cap">See a short guide to a good upload before choosing a file: the whole page, in focus, every page</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so avoidable failures fall before any check runs</div>
-              <span class="story-id">s-reach-kyc-04 &middot; risk: low</span>
+              <span class="story-id">s-reach-kyc-04</span>
             </div>
           </div>
           <!-- Phase 3 / upload -->
           <div class="release-cell"></div>
           <!-- Phase 3 / read -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Recognise a UAE Trade Licence, in English and Arabic</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so Buyer/Importers in the UAE get the same check at upload</div>
-              <span class="story-id">s-read-05 &middot; risk: medium</span>
+              <span class="story-id">s-read-05</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Recognise a Benin Tax ID document, in French</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so Buyer/Importers in Benin get the same check at upload</div>
-              <span class="story-id">s-read-06 &middot; risk: medium</span>
+              <span class="story-id">s-read-06</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Recognise Company, Import and Export Certificates from the first target markets, and return &ldquo;could not check&rdquo; for a layout it has not seen</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the documents accepted from all countries are covered without guessing</div>
-              <span class="story-id">s-read-07 &middot; risk: medium</span>
+              <span class="story-id">s-read-07</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Recognise business documents from the next markets, one country at a time: Brazil, Thailand, Vietnam, Pakistan, Turkey, Togo, Malaysia, the Philippines, C&ocirc;te d&rsquo;Ivoire, Guinea, Sudan and Kenya</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so each market gets the check when it matters to you commercially</div>
-              <span class="story-id">s-read-08 &middot; risk: medium</span>
+              <span class="story-id">s-read-08</span>
             </div>
           </div>
           <!-- Phase 3 / check-details -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Read the expiry date on a UAE Trade Licence and fail an expired one</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the most common dated document is checked for validity</div>
-              <span class="story-id">s-check-details-05 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-05</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Read the required details from a Benin Tax ID and from Company, Import and Export Certificates</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so completeness is checked for all seven document types</div>
-              <span class="story-id">s-check-details-06 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-06</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Flag, for the admin team only, when the company name on the document differs from the company name on the profile</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a mismatch is seen by a person and never shown to the user as a failure</div>
-              <span class="story-id">s-check-details-07 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-07</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Apply each new country&rsquo;s required details and validity rule</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so completeness and expiry mean the right thing in each country</div>
-              <span class="story-id">s-check-details-08 &middot; risk: medium</span>
+              <span class="story-id">s-check-details-08</span>
             </div>
           </div>
           <!-- Phase 3 / registry -->
           <div class="release-cell">
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Check an IEC number against DGFT records through the selected verification service</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so both India documents carry an authenticity signal</div>
-              <span class="story-id">s-registry-04 &middot; risk: medium</span>
+              <span class="story-id">s-registry-04</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Check a UAE Trade Licence number where the issuing authority offers a lookup, and say so when it does not</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the admin team knows which licences were checked at source</div>
-              <span class="story-id">s-registry-05 &middot; risk: medium</span>
+              <span class="story-id">s-registry-05</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Check EU VAT numbers, UK company numbers and LEIs against the free official registries</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so expansion into Europe starts with checks that cost nothing per lookup</div>
-              <span class="story-id">s-registry-06 &middot; risk: medium</span>
+              <span class="story-id">s-registry-06</span>
             </div>
-            <div class="story parakh risk-medium">
+            <div class="story parakh">
               <div class="story-cap">Use a global business-verification provider for countries with no official lookup, where the cost per check is worth it</div>
               <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so authenticity checks reach markets that have no public registry service</div>
-              <span class="story-id">s-registry-07 &middot; risk: medium</span>
+              <span class="story-id">s-registry-07</span>
             </div>
           </div>
           <!-- Phase 3 / tell-user -->
           <div class="release-cell">
-            <div class="story koffi risk-high">
+            <div class="story koffi">
               <div class="story-cap">See the failure reason in the language he uses the platform in</div>
               <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so a clear message is clear to the person reading it</div>
-              <span class="story-id">s-tell-user-09 &middot; risk: high</span>
+              <span class="story-id">s-tell-user-09</span>
             </div>
           </div>
           <!-- Phase 3 / admin-review -->
@@ -2135,25 +2129,25 @@ a:hover {
             <div class="story meera">
               <div class="story-cap">Mark a pre-check result as wrong when she disagrees with it</div>
               <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so every disagreement becomes a test case for the next release</div>
-              <span class="story-id">s-admin-review-07 &middot; risk: low</span>
+              <span class="story-id">s-admin-review-07</span>
             </div>
           </div>
           <!-- Phase 3 / extend -->
           <div class="release-cell">
-            <div class="story kiran risk-medium">
+            <div class="story kiran">
               <div class="story-cap">Set the required details and the validity rule for a document type from the admin panel</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so a rule can change without a release</div>
-              <span class="story-id">s-extend-07 &middot; risk: medium</span>
+              <span class="story-id">s-extend-07</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">Add a country and document type by configuration where reading the document is enough</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so a new market does not wait for a development cycle</div>
-              <span class="story-id">s-extend-08 &middot; risk: low</span>
+              <span class="story-id">s-extend-08</span>
             </div>
             <div class="story kiran">
               <div class="story-cap">See what the checks cost each month, by provider and country</div>
               <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the cost per verification is known</div>
-              <span class="story-id">s-extend-09 &middot; risk: low</span>
+              <span class="story-id">s-extend-09</span>
             </div>
           </div>
 
