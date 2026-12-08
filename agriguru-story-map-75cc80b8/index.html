@@ -1718,7 +1718,7 @@ a:hover {
               <p><strong>Role:</strong> Looks at every KYC document the moment it is uploaded. Runs a fixed sequence of checks: document type, clarity, completeness, validity and, where a service exists, a registry lookup. It follows that sequence every time. It does not choose its own steps.</p>
               <p><strong>Goals:</strong> Catch the incorrect, expired, unclear and incomplete documents before they reach the admin panel, and give the user a reason they can act on. Say &ldquo;could not check&rdquo; whenever it is not sure.</p>
               <p><strong>Frustrations:</strong> Phone photographs taken at an angle. Scans with a page missing. Certificates in French or Arabic. Layouts that differ from one issuing authority to the next. A verification service that is slow or down. Documents that carry no expiry date at all.</p>
-              <p class="bounds"><strong>Bounds:</strong> Never approves a KYC and never rejects one. Never changes a user&rsquo;s access to Inquiry or Offer. A failed check asks the user for a corrected document and nothing more. When the country or document type is not supported, the service is unavailable or the result is doubtful, the document goes to the admin team as it does today.</p>
+              <p class="bounds"><strong>Bounds:</strong> Never approves a KYC and never rejects one. Never changes a user&rsquo;s access to Inquiry or Offer. A failed check asks the user for a corrected document and nothing more. When the checks do not cover the country or document type yet, the service is unavailable or the result is doubtful, the document goes to the admin team as it does today.</p>
             </div>
             <div class="profile">
               <h4>The people on the map</h4>
@@ -1788,8 +1788,8 @@ a:hover {
               <span class="story-id">s-reach-kyc-01</span>
             </div>
             <div class="story koffi">
-              <div class="story-cap">Select a document type the POC does not check, such as a Benin Tax ID</div>
-              <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so the fallback for unsupported documents can be seen working</div>
+              <div class="story-cap">Select a document type the checks do not cover yet, such as a Benin Tax ID</div>
+              <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so he can still complete KYC with it</div>
               <span class="story-id">s-reach-kyc-02</span>
             </div>
           </div>
@@ -1801,8 +1801,8 @@ a:hover {
               <span class="story-id">s-upload-01</span>
             </div>
             <div class="story koffi">
-              <div class="story-cap">Upload an unsupported document and have it accepted as it would be today</div>
-              <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so nothing is refused because a check does not exist for it</div>
+              <div class="story-cap">Upload a document the checks do not cover yet, such as a Benin Tax ID, and have it go to the admin team as it does today</div>
+              <div class="story-for"><span class="persona-pill pill-koffi">Koffi</span>so no document is refused because there is no check for it yet</div>
               <span class="story-id">s-upload-02</span>
             </div>
             <div class="story parakh">
@@ -1829,8 +1829,8 @@ a:hover {
               <span class="story-id">s-read-03</span>
             </div>
             <div class="story parakh">
-              <div class="story-cap">Skip the checks when the country or document type is not supported, and forward the document as today</div>
-              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so unsupported cases follow the existing process without interruption</div>
+              <div class="story-cap">Skip the checks for a country or document type they do not cover yet, and forward the document as today</div>
+              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so those documents follow the existing process without interruption</div>
               <span class="story-id">s-read-04</span>
             </div>
           </div>
