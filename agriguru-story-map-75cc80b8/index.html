@@ -1708,7 +1708,7 @@ a:hover {
 
         <section class="panel">
           <div class="panel-label">About this project</div>
-          <p>Today the admin team generally takes 1 to 2 working days to review an uploaded document. An incorrect, expired, unclear or incomplete document is found only at that review, and the user then uploads again and waits another 1 to 2 working days. Most of those rejections do not need a person. They need the document to be looked at the moment it arrives.</p>
+          <p>Today the admin team generally takes 1 to 2 working days to review an uploaded document. An incorrect, expired, unclear or incomplete document is found only at that review, and the user then uploads again and waits another 1 to 2 working days. Many of those issues can be caught the moment the document arrives.</p>
           <p><strong>The problem we are solving:</strong> catch the avoidable rejections at upload and tell the user why, so that what reaches the admin panel is worth the admin team&rsquo;s time. Every check ends in one of three results: <em>passed</em>, <em>needs correction</em> or <em>could not check</em>. The third is what keeps KYC moving when a country, a document type or a verification service is not supported.</p>
           <p><strong>What the POC delivers:</strong> the whole path for India, on our side. IEC and GST Certificates are checked for type, clarity, completeness and validity, and the GSTIN is checked with a verification service. A web upload page shows the user the result, and a review screen shows the admin what was checked. These two screens stand in for your website and admin panel. We need no access to your source code, and your live KYC process is not touched.</p>
           <p><strong>What follows in Phase 2:</strong> integration. The same service is connected to your API, your website, your admin panel and your mobile app, and the results are measured against the three months before.</p>
@@ -1741,7 +1741,7 @@ a:hover {
             </div>
             <div class="profile">
               <h4>The people on the map</h4>
-              <p><strong>Ramesh</strong> exports from India. He holds an IEC Certificate and a GST Certificate, and wants to post Offers this week, not after two rounds of review.</p>
+              <p><strong>Ramesh</strong> exports from India. He holds an IEC Certificate and a GST Certificate, and wants to post Offers as soon as his documents are approved.</p>
               <p><strong>Koffi</strong> imports into Benin. His Tax ID is in French and no registry service covers it yet, so his KYC must work exactly as it does today until one does.</p>
               <p><strong>Meera</strong> reviews KYC documents in the admin panel. She approves or rejects. She wants her queue to hold documents that are ready for a decision.</p>
               <p><strong>Kiran</strong> runs operations. Kiran decides which countries and documents are switched on, and needs to see whether the change is doing what it was built for.</p>
@@ -1834,7 +1834,7 @@ a:hover {
           <div class="release-cell">
             <div class="story parakh risk-medium">
               <div class="story-cap">Confirm the file is the document type the user selected, for IEC and GST Certificates</div>
-              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a wrong document is caught in seconds, not after 1 to 2 working days</div>
+              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a wrong document is caught in seconds</div>
               <span class="story-id">s-read-01 &middot; risk: medium</span>
             </div>
             <div class="story parakh risk-medium">
@@ -1844,7 +1844,7 @@ a:hover {
             </div>
             <div class="story parakh risk-high">
               <div class="story-cap">Return &ldquo;could not check&rdquo; when it is not confident, and never guess</div>
-              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a doubtful case goes to a person instead of becoming a wrong failure</div>
+              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so a doubtful case goes to a person</div>
               <span class="story-id">s-read-03 &middot; risk: high</span>
             </div>
             <div class="story parakh risk-high">
@@ -1880,7 +1880,7 @@ a:hover {
           <div class="release-cell">
             <div class="story parakh risk-medium">
               <div class="story-cap">Check the GSTIN on a GST Certificate with a verification service and record whether the registration is active</div>
-              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the reviewer sees an authenticity signal, not only a readable file</div>
+              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the reviewer sees whether the registration is active</div>
               <span class="story-id">s-registry-01 &middot; risk: medium</span>
             </div>
             <div class="story parakh risk-high">
@@ -1898,7 +1898,7 @@ a:hover {
             </div>
             <div class="story ramesh">
               <div class="story-cap">Upload a corrected document straight from that message</div>
-              <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the second attempt takes a minute, not another 1 to 2 working days</div>
+              <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so the second attempt takes a minute</div>
               <span class="story-id">s-tell-user-02 &middot; risk: low</span>
             </div>
             <div class="story ramesh">
@@ -1912,7 +1912,7 @@ a:hover {
               <span class="story-id">s-tell-user-04 &middot; risk: low</span>
             </div>
             <div class="story ramesh risk-high">
-              <div class="story-cap">Ask for manual review anyway when he believes the check is wrong (pending your decision)</div>
+              <div class="story-cap">Ask for manual review anyway when he believes the check is wrong (to confirm in the acceptance scenarios)</div>
               <div class="story-for"><span class="persona-pill pill-ramesh">Ramesh</span>so an automated check can never be the last word on a genuine document</div>
               <span class="story-id">s-tell-user-05 &middot; risk: high</span>
             </div>
@@ -1926,7 +1926,7 @@ a:hover {
             </div>
             <div class="story meera">
               <div class="story-cap">See the details read from the document beside the file</div>
-              <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so her review starts from what was found, not from a blank page</div>
+              <div class="story-for"><span class="persona-pill pill-meera">Meera</span>so her review starts from what was found</div>
               <span class="story-id">s-admin-review-02 &middot; risk: low</span>
             </div>
             <div class="story meera risk-high">
@@ -1954,7 +1954,7 @@ a:hover {
             </div>
             <div class="story kiran">
               <div class="story-cap">See how the checks scored against the sample documents: how many rejected documents were caught, and how many approved ones were wrongly failed</div>
-              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the decision to go further rests on AgriGuru&rsquo;s own documents</div>
+              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the results are measured on AgriGuru&rsquo;s own documents</div>
               <span class="story-id">s-extend-03 &middot; risk: low</span>
             </div>
             <div class="story kiran">
@@ -1978,7 +1978,7 @@ a:hover {
           <div class="release-cell">
             <div class="story parakh risk-medium">
               <div class="story-cap">Receive each KYC upload from the AgriGuru API and return the result</div>
-              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so the service built for the POC becomes part of the platform</div>
+              <div class="story-for"><span class="persona-pill pill-parakh">Parakh</span>so every upload on the AgriGuru platform is pre-checked</div>
               <span class="story-id">s-upload-04 &middot; risk: medium</span>
             </div>
             <div class="story ramesh">
@@ -2049,7 +2049,7 @@ a:hover {
             </div>
             <div class="story kiran">
               <div class="story-cap">Compare rejections, repeat uploads and time to approval with the three months before</div>
-              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the expected outcome is measured, not assumed</div>
+              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the expected outcome is measured</div>
               <span class="story-id">s-extend-06 &middot; risk: low</span>
             </div>
           </div>
@@ -2165,7 +2165,7 @@ a:hover {
             </div>
             <div class="story kiran">
               <div class="story-cap">See what the checks cost each month, by provider and country</div>
-              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the cost per verification is known, not estimated from the internet</div>
+              <div class="story-for"><span class="persona-pill pill-kiran">Kiran</span>so the cost per verification is known</div>
               <span class="story-id">s-extend-09 &middot; risk: low</span>
             </div>
           </div>

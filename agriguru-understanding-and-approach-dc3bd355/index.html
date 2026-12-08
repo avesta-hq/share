@@ -1648,8 +1648,8 @@ a:hover {
 
                 <p>
                     The document comes with a <a href="../agriguru-story-map-75cc80b8/">user story map</a>. Its first row is
-                    the proof of concept, in 28 stories, and the rows below it show what follows. This is not
-                    a formal proposal. It is our reading of your requirement, written down so you can correct
+                    the proof of concept, in 28 stories, and the rows below it show what follows. This
+                    document is our reading of your requirement, written down so you can correct
                     it. Section&nbsp;08 lists what we need from you to start.
                 </p>
             </div>
@@ -1673,10 +1673,6 @@ a:hover {
                     <div class="metric">
                         <div class="metric-value">1 to 2</div>
                         <div class="metric-label">Working days your team takes to review a document</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value">5</div>
-                        <div class="metric-label">Checks you want made at upload</div>
                     </div>
                     <div class="metric">
                         <div class="metric-value">7</div>
@@ -1725,13 +1721,7 @@ a:hover {
                     </div>
                 </div>
 
-                <h4>How we would model it</h4>
-                <p>
-                    We would have every check end in one of three results, where a pass and fail design has
-                    two. The third result is what makes your last requirement hold. A check that cannot run,
-                    or is not sure, does not fail the user. It steps aside and the document follows the
-                    process you have today.
-                </p>
+                <h4>What happens after a check</h4>
 
                 <table class="data-table">
                     <thead>
@@ -1766,36 +1756,20 @@ a:hover {
                     </tbody>
                 </table>
 
-                <h4>Points we would like to raise now</h4>
-                <ul class="scope-list">
-                    <li><strong>Validity is not one rule.</strong> A UAE Trade Licence carries an expiry date
-                        that can be read from the page. As we understand it, a GST Certificate issued to a
-                        regular taxpayer in India carries none, and what matters there is whether the
-                        registration is still active. Only the registry can answer that. So the validity check
-                        has to be defined per document type, and for some documents it is a registry lookup.</li>
-                    <li><strong>Reading a document does not prove it is genuine.</strong> Where a registry
-                        answers, we can confirm that a number exists and belongs to an active business. Where
-                        none does, as for the Benin Tax ID today, the check can say the document is the right
-                        type, readable, complete and in date. It cannot say it is authentic. This is the
-                        practical reason the final decision should stay with your team, as you have specified.</li>
-                    <li><strong>A failed check must not become a rejection.</strong> An automated check will
-                        sometimes be wrong about a genuine document. If the user can do nothing but upload
-                        again, the check has rejected them, and you have said that decision belongs to your
-                        admin team alone. We would let the user ask for manual review after a failed check.
-                        It is on the story map as pending your decision.</li>
-                    <li><strong>There are two costs per document.</strong> The costs in your table are for
-                        registry lookups. Reading the document itself, which is what the type, clarity,
-                        completeness and validity checks rely on, has its own small cost per upload. The
-                        proof of concept will measure both on your sample documents.</li>
-                </ul>
+                <h4>What we will confirm with you</h4>
+                <p>
+                    Your team knows the rules behind each document: what must be visible for it to be
+                    complete, what makes it valid, and when it should go to a person. We will not guess at
+                    those, so we will need your team to write them down for us. We turn each rule into an
+                    acceptance scenario, and build only once your team has approved them.
+                </p>
 
                 <h4>What we have assumed</h4>
                 <ul class="check-list">
                     <li>The proof of concept is built and run entirely on our side. We need no access to your
                         source code or your servers for it.</li>
                     <li>Your live KYC process is not touched while the proof of concept runs.</li>
-                    <li>It covers India: the IEC Certificate and the GST Certificate. One unsupported document
-                        type is included to show the fallback working.</li>
+                    <li>It covers India: the IEC Certificate and the GST Certificate.</li>
                     <li>It is web only. Our own upload page and review screen stand in for your website and
                         admin panel, and the mobile app is not part of it.</li>
                     <li>Integration with your NestJS API, Next.js website, React admin panel and Flutter app
@@ -1814,28 +1788,22 @@ a:hover {
                 <h2>The proof of concept, and what follows</h2>
 
                 <p class="lead">
-                    The proof of concept is a working system, not a slide deck. Your team can open it in a
+                    The proof of concept is a working system. Your team can open it in a
                     browser, upload a document as a user would, and review it as an admin would.
                 </p>
 
                 <table class="spec-table">
                     <tr>
-                        <th>The pre-verification service</th>
-                        <td>A fixed sequence that runs on every upload: document type, clarity, completeness,
-                            validity, then a registry lookup. It runs the same steps in the same order every
-                            time, and it has its own API.</td>
+                        <th>The pre-verification checks</th>
+                        <td>Document type, clarity, completeness, validity and, where a service supports it, a
+                            registry lookup, run on every upload. Which checks apply is set for each country and
+                            document type, so new ones can be added later without rebuilding the checks. A
+                            document they do not cover goes to your team as it does today.</td>
                     </tr>
                     <tr>
-                        <th>The routing table</th>
-                        <td>One table that says, for each country and document type, which checks apply. A
-                            document that is not in the table gets no checks and is forwarded as it would be
-                            today. Adding a country later means adding rows.</td>
-                    </tr>
-                    <tr>
-                        <th>One provider connection</th>
-                        <td>The GSTIN on a GST Certificate is checked with a verification service. The
-                            provider sits behind an interface, so it can be replaced without touching anything
-                            else.</td>
+                        <th>One verification service</th>
+                        <td>The GSTIN on a GST Certificate is checked with one provider, which can be replaced
+                            by another later.</td>
                     </tr>
                     <tr>
                         <th>An upload page</th>
@@ -1881,18 +1849,6 @@ a:hover {
                             a time.</div>
                     </div>
                 </div>
-
-                <p>
-                    We would start with India because it has the cheapest and best-supported registry checks
-                    in your table, and both of its documents are on your list.
-                </p>
-
-                <p>
-                    The service we build for the proof of concept is the one that goes into production. The
-                    two screens are not. In Phase&nbsp;2 your own website, admin panel and mobile app take
-                    their place and call the same service. Phase&nbsp;2 is also where we would need access to
-                    your source code, and only then.
-                </p>
             </div>
 
             <div class="section-divider"></div>
@@ -1917,15 +1873,13 @@ a:hover {
                 </div>
 
                 <p>
-                    We will agree the two thresholds with you before we start. The samples are the measure.
-                    Each one carries your team's own decision, approved or rejected and why, so the result
-                    compares the checks with your team's judgement and not with ours.
+                    The samples are the measure. Each one carries your team's own decision, approved or rejected and why, so the result
+                    shows how often the checks agree with your team's judgement.
                 </p>
 
                 <ul class="deliverable-list">
                     <li><span><strong>We map the stories with you.</strong> The story map with this document is
-                            our first draft from your requirement. We correct it together with the person who
-                            runs KYC review.</span></li>
+                            our first draft from your requirement. We correct it together with your team.</span></li>
                     <li><span><strong>We write the acceptance scenarios and share them with you.</strong> This
                             is the first thing you receive from us. Each rule is written as a scenario in plain
                             language, and the wording of every message a user sees is in it. Nothing is built
@@ -1933,9 +1887,8 @@ a:hover {
                     <li><span><strong>We build in slices of two days or less.</strong> Each slice is merged the
                             day it is finished, and you can open the proof of concept in a browser as it
                             grows.</span></li>
-                    <li><span><strong>We run it on your documents, then you decide.</strong> You receive the
-                            results report and the working system. Whether to go on to Phase&nbsp;2 is your
-                            decision, made on your own documents.</span></li>
+                    <li><span><strong>We run it on your documents.</strong> You receive the results report
+                            and the working system.</span></li>
                 </ul>
 
                 <div class="full-card">
@@ -1991,52 +1944,10 @@ a:hover {
                         <div class="card-icon"><i data-lucide="search-check"></i></div>
                         <h3>A review on every change</h3>
                         <p>Before a change is merged it is reviewed for correctness, security, architecture,
-                            maintainability and the strength of its tests. Section&nbsp;06 describes what you
-                            see of that.</p>
+                            maintainability and the strength of its tests. Section&nbsp;06 describes how.</p>
                     </div>
                 </div>
 
-                <h4>Where it fits this requirement</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 34%">Your requirement</th>
-                            <th style="width: 66%" class="is-highlight">What the platform does about it</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>The existing KYC process must not be blocked or interrupted.</td>
-                            <td>The proof of concept runs apart from your platform, so your live KYC is not
-                                touched. When we integrate in Phase&nbsp;2, we first put tests around how your
-                                upload and approval code behaves today. If our work alters that behaviour, a
-                                test fails before the change reaches you.</td>
-                        </tr>
-                        <tr>
-                            <td>A verification service may be unsupported or unavailable.</td>
-                            <td>For each provider we build a stand-in that can be told to fail, respond slowly
-                                or return "not found". The fallback to manual review is tested on every change
-                                without calling the real service. A separate test checks that the stand-in
-                                still behaves like the real one.</td>
-                        </tr>
-                        <tr>
-                            <td>The user receives a clear message explaining the reason.</td>
-                            <td>Each failure reason is a scenario with its message written out. Your team
-                                approves the wording before it is built.</td>
-                        </tr>
-                        <tr>
-                            <td>The final decision remains solely with the admin team.</td>
-                            <td>This is written as a scenario and runs on every release. No check result is
-                                able to change a user's KYC status.</td>
-                        </tr>
-                        <tr>
-                            <td>More countries and document types will be added.</td>
-                            <td>The platform's architecture review keeps the provider code separate from the
-                                check sequence. A new country is a small slice that passes the same gates as
-                                the first one.</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
 
             <div class="section-divider"></div>
@@ -2045,11 +1956,11 @@ a:hover {
             <div class="section">
                 <div class="section-number">06 · Code Clinic</div>
                 <div class="accent-bar"></div>
-                <h2>Code reviews you can see</h2>
+                <h2>How every change is reviewed</h2>
 
                 <p class="lead">
                     Every change we make is reviewed before it is merged, starting with the first story of the
-                    proof of concept, and the review is yours to read. Code Clinic is where you read it.
+                    proof of concept. Code Clinic is where each review is recorded.
                 </p>
 
                 <table class="spec-table">
@@ -2065,23 +1976,28 @@ a:hover {
                             named person with a written reason.</td>
                     </tr>
                     <tr>
-                        <th>What you see</th>
+                        <th>What is recorded</th>
                         <td>For every story: what the review found, how many rounds it took, and what was
-                            fixed or waived. With it comes a short report in business terms that says what is
-                            at risk, what it would cost and what to do first.</td>
-                    </tr>
-                    <tr>
-                        <th>What Code Clinic holds</th>
-                        <td>The review records, and not the source code. A finding can quote the line of code
-                            it refers to, and that text can be left out if you prefer.</td>
+                            fixed or waived, with a short report in business terms on what is at risk and what
+                            to do first.</td>
                     </tr>
                 </table>
 
+                <h4>Why security matters most here</h4>
                 <p>
-                    For this work the security review carries the most weight. The feature handles business
-                    registration documents, sends data to third parties and sits in front of an approval that
-                    only your admin team may give. You will see what was checked on each of those, and you
-                    will not have to take our word for it.
+                    This feature receives your users' business registration documents, passes details from
+                    them to an outside verification service, and sits in front of an approval that only your
+                    admin team may give. On every change, the security review checks that:
+                </p>
+                <ul class="check-list">
+                    <li>Only the user who uploaded a document and your admin team can open it.</li>
+                    <li>A verification service receives only the details its check needs.</li>
+                    <li>Every uploaded file is treated as untrusted until it has been checked.</li>
+                    <li>Only your admin team can change a user's KYC status.</li>
+                </ul>
+                <p>
+                    A gap in any of these would expose your users' documents or let a document through
+                    without your team's approval.
                 </p>
             </div>
 
@@ -2108,9 +2024,6 @@ a:hover {
                         costs.</li>
                     <li><strong>It asks nothing of your developers or your code.</strong> No access, no
                         release and no change to your platform while the proof of concept runs.</li>
-                    <li><strong>The work carries forward.</strong> The service, the approved scenarios and the
-                        tests go into Phase&nbsp;2 as they are. Only the two screens are replaced by your
-                        own.</li>
                     <li><strong>After integration, your users find out in seconds.</strong> What reaches your
                         admin panel has passed the checks or is marked with the reason it could not be
                         checked, and KYC keeps working when a service does not.</li>
@@ -2126,25 +2039,17 @@ a:hover {
                 <h2>What we need to start</h2>
 
                 <p class="lead">
-                    The proof of concept needs five things from you, and none of them is access to your
-                    systems.
+                    The proof of concept needs two things from you. Neither is access to your systems.
                 </p>
 
                 <ul class="deliverable-list">
                     <li><span><strong>Sample documents.</strong> Twenty to thirty real IEC Certificates and the
                             same number of GST Certificates, including ones your team rejected, each with the
                             decision and the reason.</span></li>
-                    <li><span><strong>The rules your team applies.</strong> For each of the two documents,
-                            which details must be visible for it to count as complete, and what makes it
-                            valid.</span></li>
-                    <li><span><strong>How the samples may be handled.</strong> Any restriction on sending
-                            these documents to a third-party service, and how you would like them stored and
-                            deleted.</span></li>
-                    <li><span><strong>Manual review on request.</strong> Whether a user may send a document to
-                            your team after a failed check, and after how many attempts.</span></li>
-                    <li><span><strong>One person to approve the scenarios.</strong> Ideally the person who runs
-                            KYC review, since the scenarios and the user messages describe that person's
-                            work.</span></li>
+                    <li><span><strong>Your business rules, in writing.</strong> For each of the two documents,
+                            written down by your team: which details must be visible for it to count as
+                            complete, what makes it valid, and what makes your team reject it. These become the
+                            acceptance scenarios.</span></li>
                 </ul>
 
                 <p>
@@ -2169,11 +2074,20 @@ a:hover {
                 <h2>Next steps</h2>
 
                 <p class="lead">
-                    If this reading is right, we begin with the acceptance scenarios for the proof of concept.
-                    We will write them and share them with you, then walk through them and the story map in a
-                    session of about two hours with the person who runs KYC review. Once you approve them, we
-                    build.
+                    If this reading is right, we can start as soon as we have the sample documents and your
+                    business rules in writing.
                 </p>
+
+                <ul class="deliverable-list">
+                    <li><span><strong>You send the two things in section&nbsp;08.</strong> The sample documents
+                            with your team's decisions, and the business rules for the IEC and GST
+                            Certificates.</span></li>
+                    <li><span><strong>We write the acceptance scenarios and share them.</strong> One scenario for
+                            each rule, in plain language.</span></li>
+                    <li><span><strong>We walk through them with your team.</strong> A session of about two
+                            hours, covering the scenarios and the story map.</span></li>
+                    <li><span><strong>Once your team approves them, we build.</strong></span></li>
+                </ul>
 
                 <div class="quote">
                     <p>We look forward to reviewing these details with you to ensure our alignment, and to
